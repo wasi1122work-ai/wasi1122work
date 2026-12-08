@@ -1,0 +1,35 @@
+{
+  "dependencies": {
+    "next": "15.5.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.0"
+  },
+  "description": "RESCUE WORKSPACE 1122 — Personal Professional Work Management System for a Rescue 1122 Community Instructor & EMT. Zero mandatory subscription costs.",
+  "devDependencies": {
+    "@cloudflare/next-on-pages": "^1.13.16",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "name": "rescue-workspace-1122",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "dev": "next dev",
+    "pages:build": "npx @cloudflare/next-on-pages",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "1.0.0"
+}

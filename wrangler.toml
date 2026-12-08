@@ -1,0 +1,18 @@
+# RESCUE WORKSPACE 1122 — Cloudflare Pages + D1 configuration.
+# Deploy with: npx @cloudflare/next-on-pages (see package.json "pages:build")
+# Then: wrangler d1 migrations apply DB --remote
+# IMPORTANT: replace REPLACE_WITH_YOUR_D1_DATABASE_ID with the real D1
+# database id (create it with: wrangler d1 create rescue-workspace-1122).
+
+name = "rescue-workspace-1122"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rescue-workspace-1122"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+NEXT_PUBLIC_APP_URL = "https://rescue-workspace-1122.pages.dev"
