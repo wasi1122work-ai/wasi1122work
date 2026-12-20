@@ -9,7 +9,7 @@ export interface ChartPoint {
 export function BarChart({
   data,
   height = 220,
-  barColor = "#2563eb",
+  barColor = "#dd2476",
 }: {
   data: ChartPoint[];
   height?: number;
@@ -108,10 +108,10 @@ export function LineChart({
         </g>
       ))}
       <path d={area} fill="rgba(56,189,248,0.15)" stroke="none" />
-      <path d={line} fill="none" stroke="#38bdf8" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={line} fill="none" stroke="#ff8a5c" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
       {data.map((d, i) => (
         <g key={d.label}>
-          <circle cx={x(i)} cy={y(d.value)} r={4} fill="#0a1628" stroke="#38bdf8" strokeWidth={2.5} />
+          <circle cx={x(i)} cy={y(d.value)} r={4} fill="#180c12" stroke="#ff8a5c" strokeWidth={2.5} />
           <text x={x(i)} y={y(d.value) - 10} textAnchor="middle" fontSize={12} fontWeight={700} fill="#f1f5f9">
             {d.value}
           </text>
