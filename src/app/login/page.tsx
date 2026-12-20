@@ -22,7 +22,18 @@ export default function LoginPage() {
     setBusy(true);
     try {
       await login(username.trim(), password);
-      router.push("/");
+      // Honour ?next= only for private in-app paths; default /dashboard.
+      const next = new URLSearchParams(window.location.search).get("next");
+      const target =
+        next &&
+        next.startsWith("/") &&
+        !next.startsWith("//") &&
+        next !== "/" &&
+        next !== "/login" &&
+        next !== "/portfolio"
+          ? next
+          : "/dashboard";
+      router.push(target);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed. Dobara koshish karein.");
@@ -79,11 +90,11 @@ export default function LoginPage() {
       </form>
 
       <a
-        href="/portfolio"
+        href="/"
         className="card-pad mt-4 block text-center transition hover:border-[#ff512f]/50"
       >
         <span className="block text-sm font-bold text-white">
-          Waseem Akram — Portfolio
+          Waseem Akram — Public Website
         </span>
         <span className="mt-1 block text-sm text-slate-400">
           Website banwani hai? Pehle free demo dekho, pasand aaye to order karo →

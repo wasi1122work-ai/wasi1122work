@@ -6,17 +6,27 @@ import TopBar from "./TopBar";
 import MobileNav from "./MobileNav";
 
 /**
- * App chrome wrapper. The public portfolio (/portfolio) renders bare —
- * no sidebar/topbar/mobile nav — so it can be shared with anyone.
- * Every other route keeps the private workspace shell exactly as before.
+ * App chrome wrapper.
+ *
+ * Public routes (/, /portfolio, /login) render bare — no sidebar,
+ * topbar or mobile nav — so traffic can view the public site and
+ * Wasi can sign in from a separate login page. Every other route is
+ * the private workspace and keeps the full shell.
  */
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isPublicPortfolio =
-    pathname === "/portfolio" || pathname.startsWith("/portfolio/");
+  const isPublic =
+    pathname === "/" ||
+    pathname === "/portfolio" ||
+    pathname.startsWith("/portfolio/") ||
+    pathname === "/login";
 
-  if (isPublicPortfolio) {
-    return <>{children}</>;
+  if (isPublic) {
+    return pathname === "/login" ? (
+      <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">{children}</main>
+    ) : (
+      <>{children}</>
+    );
   }
 
   return (

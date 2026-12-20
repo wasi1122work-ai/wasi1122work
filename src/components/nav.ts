@@ -9,7 +9,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     label: "Main",
     items: [
-      { href: "/", label: "Dashboard", icon: "home" },
+      { href: "/dashboard", label: "Dashboard", icon: "home" },
       { href: "/journal", label: "Daily Journal", icon: "journal" },
       { href: "/events", label: "Events", icon: "events" },
     ],
@@ -50,7 +50,7 @@ export const NAV_SECTIONS: NavSection[] = [
 ];
 
 export const MOBILE_NAV: { href: string; label: string; icon: IconName }[] = [
-  { href: "/", label: "Home", icon: "home" },
+  { href: "/dashboard", label: "Home", icon: "home" },
   { href: "/journal", label: "Journal", icon: "journal" },
   { href: "/training", label: "Training", icon: "training" },
   { href: "/gallery", label: "Gallery", icon: "gallery" },

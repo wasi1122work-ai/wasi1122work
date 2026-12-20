@@ -14,7 +14,7 @@ export default function MobileNav() {
     >
       <ul className="grid grid-cols-5">
         {MOBILE_NAV.map((item) => {
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <li key={item.href}>
               <Link

@@ -2,7 +2,7 @@
 //
 // Pages: unauthenticated visits redirect to /login.
 // API routes: unauthenticated calls get a 401 JSON response.
-// Public: /login, /portfolio, /api/auth/login, /api/auth/logout,
+// Public: /, /login, /portfolio, /api/auth/login, /api/auth/logout,
 // /api/drive/callback
 // and public assets (/_next/*, /favicon.ico, /icons/*, image/font files).
 //
@@ -20,6 +20,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { SESSION_COOKIE } from "./lib/constants";
 
 const PUBLIC_PATHS = new Set([
+  "/",
   "/login",
   "/portfolio",
   "/api/auth/login",

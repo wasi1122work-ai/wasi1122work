@@ -14,8 +14,9 @@ export default function TopBar() {
   const [loggingOut, setLoggingOut] = useState(false);
 
   const current =
-    NAV_SECTIONS.flatMap((s) => s.items).find((i) => i.href !== "/" && pathname.startsWith(i.href)) ??
-    (pathname === "/" ? { label: "Dashboard" } : pathname === "/login" ? { label: "Login" } : { label: "Rescue Workspace 1122" });
+    NAV_SECTIONS.flatMap((s) => s.items).find(
+      (i) => pathname === i.href || pathname.startsWith(`${i.href}/`),
+    ) ?? { label: "Rescue Workspace 1122" };
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -24,7 +25,7 @@ export default function TopBar() {
     } catch {
       // Even if the server call fails, leave the protected area.
     } finally {
-      router.push("/login");
+      router.push("/");
       router.refresh();
     }
   }
@@ -63,7 +64,7 @@ export default function TopBar() {
               <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-widest text-slate-500">{section.label}</p>
               <ul className="space-y-1">
                 {section.items.map((item) => {
-                  const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
                   return (
                     <li key={item.href}>
                       <Link

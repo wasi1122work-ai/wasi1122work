@@ -7,7 +7,7 @@ import { NAV_SECTIONS } from "./nav";
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 px-2 py-1">
+    <Link href="/dashboard" className="flex items-center gap-3 px-2 py-1">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-lg font-black text-white shadow-lg shadow-blue-900/50">
         1122
       </span>
@@ -35,7 +35,7 @@ export default function Sidebar() {
             <ul className="space-y-1">
               {section.items.map((item) => {
                 const active =
-                  item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
                   <li key={item.href}>
                     <Link href={item.href} className={`nav-link ${active ? "nav-link-active" : ""}`} aria-current={active ? "page" : undefined}>
