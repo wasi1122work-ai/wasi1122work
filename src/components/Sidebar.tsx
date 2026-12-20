@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./icons";
+import RescueShield from "./RescueShield";
 import { NAV_SECTIONS } from "./nav";
 
 function Logo() {
   return (
     <Link href="/dashboard" className="flex items-center gap-3 px-2 py-1">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 font-display text-lg font-black tracking-wide text-white shadow-lg shadow-blue-900/50">
-        1122
-      </span>
+      <RescueShield className="h-12 w-12 shadow-lg shadow-[#dd2476]/30" />
       <span className="leading-tight">
         <span className="block font-display text-sm font-bold tracking-wide text-white">Rescue Workspace</span>
         <span className="block text-xs font-semibold tracking-widest text-orange-400">1122 • MINCHINABAD</span>

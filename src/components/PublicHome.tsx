@@ -1,3 +1,5 @@
+import RescueShield from "./RescueShield";
+
 const EMAIL = "wasi1122work@gmail.com";
 const WORKSPACE_URL = "https://wasi1122.pages.dev";
 
@@ -162,9 +164,7 @@ export default function PublicHome() {
         <header className="sticky top-0 z-40 border-b border-white/5 bg-[#180c12]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
             <a href="#top" className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ff512f] to-[#dd2476] font-display text-sm font-black tracking-wide text-white shadow-lg shadow-[#dd2476]/30">
-                WA
-              </span>
+              <RescueShield className="h-11 w-11 shadow-lg shadow-[#dd2476]/30" />
               <span className="leading-tight">
                 <span className="block font-display text-sm font-bold tracking-wide text-white">Waseem Akram</span>
                 <span className="block text-[11px] font-semibold tracking-widest text-[#ff8a5c]">
@@ -276,9 +276,7 @@ export default function PublicHome() {
               />
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#221019]/90 p-7 shadow-2xl shadow-black/40 backdrop-blur">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-[#ff512f] to-[#dd2476] text-2xl font-black text-white shadow-lg shadow-[#dd2476]/40">
-                    WA
-                  </span>
+                  <RescueShield className="h-20 w-20 shadow-lg shadow-[#dd2476]/40" />
                   <span className="badge bg-[#ff512f]/15 text-[#ffb59d]">1122</span>
                 </div>
                 <p className="mt-6 text-2xl font-extrabold text-white">Waseem Akram</p>

@@ -1,3 +1,5 @@
+import RescueShield from "./RescueShield";
+
 const EMAIL = "wasi1122work@gmail.com";
 
 const LINKS = [
@@ -28,9 +30,7 @@ export default function PublicChrome({
         <header className="sticky top-0 z-40 border-b border-white/5 bg-[#180c12]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <a href="/" className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ff512f] to-[#dd2476] font-display text-sm font-black tracking-wide text-white shadow-lg shadow-[#dd2476]/30">
-                WA
-              </span>
+              <RescueShield className="h-11 w-11 shadow-lg shadow-[#dd2476]/30" />
               <span className="leading-tight">
                 <span className="block font-display text-sm font-bold tracking-wide text-white">
                   Waseem Akram

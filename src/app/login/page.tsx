@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { login } from "@/lib/api-client";
 import { Field } from "@/components/ui";
+import RescueShield from "@/components/RescueShield";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -45,9 +46,7 @@ export default function LoginPage() {
   return (
     <div className="mx-auto flex min-h-[70vh] w-full max-w-md flex-col justify-center">
       <div className="mb-6 text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-sky-400 text-xl font-black text-white shadow-lg shadow-blue-900/50">
-          1122
-        </span>
+        <RescueShield className="mx-auto h-20 w-20 shadow-lg shadow-[#dd2476]/40" />
         <h1 className="mt-4 text-2xl font-bold text-white">Rescue Workspace 1122</h1>
         <p className="mt-1 text-sm text-slate-400">Minchinabad • EMT &amp; Community Instructor</p>
       </div>
