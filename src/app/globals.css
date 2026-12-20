@@ -162,7 +162,28 @@ html {
   stroke-dasharray: 640;
   animation: portfolio-ecg 3.2s ease-in-out infinite alternate;
 }
+/* Hero slideshow: slow Ken Burns zoom on the active photo */
+@keyframes hero-kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+.hero-kenburns {
+  animation: hero-kenburns 6s ease-out both;
+  will-change: transform, opacity;
+}
+/* Photo marquee strip under the hero */
+@keyframes photo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.photo-marquee {
+  animation: photo-marquee 55s linear infinite;
+}
+.photo-marquee:hover {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .portfolio-rise, .portfolio-marquee, .portfolio-ecg { animation: none; }
+  .portfolio-rise, .portfolio-marquee, .portfolio-ecg,
+  .hero-kenburns, .photo-marquee { animation: none; }
 }

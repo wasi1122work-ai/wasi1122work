@@ -44,5 +44,11 @@ export const metadata: Metadata = {
  * behind /login → /dashboard; visitors only see this public page.
  */
 export default function HomePage() {
-  return <PublicHome />;
+  return (
+    <>
+      {/* Preload the first hero photo so the top impression is instant */}
+      <link rel="preload" as="image" href="/media/featured/2026-12-11-1.webp" fetchPriority="high" />
+      <PublicHome />
+    </>
+  );
 }

@@ -1,7 +1,25 @@
 import RescueShield from "./RescueShield";
+import HeroSlideshow, { type HeroSlide } from "./HeroSlideshow";
 
 const EMAIL = "wasi1122work@gmail.com";
 const WORKSPACE_URL = "https://wasi1122.pages.dev";
+
+/* Best edited featured photos — hero slideshow at the very top */
+const HERO_SLIDES: HeroSlide[] = [
+  { src: "/media/featured/2026-12-11-1.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
+  { src: "/media/featured/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
+  { src: "/media/featured/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
+  { src: "/media/featured/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
+  { src: "/media/featured/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
+  { src: "/media/featured/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
+];
+
+/* Photo strip running under the hero */
+const PHOTO_STRIP = [
+  "2026-12-02-1", "2026-11-28-2", "2026-12-03-1", "2026-11-16-2",
+  "2026-12-09-1", "2026-11-23-1", "2026-12-08-1", "2026-12-10-1",
+  "2026-11-25-1", "2026-12-07-1", "2026-11-30-1", "2026-12-11-2",
+].map((name) => `/media/featured/${name}.webp`);
 
 /* ---------- small inline SVG icons (no external assets) ---------- */
 
@@ -218,24 +236,25 @@ export default function PublicHome() {
           </nav>
         </header>
 
-        {/* ---------- hero ---------- */}
-        <section id="top" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16 pt-14 sm:px-6 sm:pt-20">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-            <div className="portfolio-rise">
-              <span className="badge border border-[#ff512f]/40 bg-[#ff512f]/10 text-[#ffb59d]">
+        {/* ---------- hero: photos run at the top like a headline ---------- */}
+        <section id="top" className="relative isolate scroll-mt-24 overflow-hidden">
+          <HeroSlideshow slides={HERO_SLIDES} />
+          <div className="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-center px-4 pb-24 pt-16 sm:px-6 sm:pt-20">
+            <div className="portfolio-rise max-w-3xl">
+              <span className="badge border border-[#ff512f]/50 bg-[#180c12]/60 text-[#ffb59d] backdrop-blur">
                 EMT &amp; Community Instructor — Rescue 1122 Minchinabad
               </span>
-              <h1 className="mt-6 text-5xl font-black leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 text-6xl font-black leading-[1.0] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)] sm:text-7xl lg:text-8xl">
                 Waseem
                 <br />
                 <span className="bg-gradient-to-r from-[#ff512f] via-[#f43f6e] to-[#dd2476] bg-clip-text text-transparent">
                   Akram
                 </span>
               </h1>
-              <p className="mt-5 text-xl font-semibold text-[#f3e6e0] sm:text-2xl">
+              <p className="mt-5 text-2xl font-semibold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-3xl">
                 Saving lives. Building the web.
               </p>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#c9ada6] sm:text-lg">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#f3e6e0] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-lg">
                 I train communities in CPR, First Aid, Fire Safety, Road Safety and
                 Disaster Preparedness — and I build fast, modern websites with SEO
                 that help businesses get found and grow.
@@ -243,82 +262,71 @@ export default function PublicHome() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${EMAIL}?subject=Book%20a%20Training%20Session`}
-                  className="btn-primary text-base"
+                  className="btn-primary text-base shadow-xl shadow-[#dd2476]/40"
                 >
                   Book a Training
                   <Icon d={ICONS.arrow} className="h-4 w-4" />
                 </a>
+                <a href="/media-gallery" className="btn-ghost bg-[#180c12]/50 text-base backdrop-blur">
+                  See Training Gallery
+                </a>
                 <a
                   href={`mailto:${EMAIL}?subject=Website%20%2F%20SEO%20Enquiry`}
-                  className="btn-ghost text-base"
+                  className="btn-ghost bg-[#180c12]/50 text-base backdrop-blur"
                 >
                   Build My Website
                 </a>
               </div>
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#c9ada6]">
-                <span className="flex items-center gap-2">
-                  <Icon d={ICONS.check} className="h-4 w-4 text-[#ff8a5c]" /> 5 training specialities
-                </span>
-                <span className="flex items-center gap-2">
-                  <Icon d={ICONS.check} className="h-4 w-4 text-[#ff8a5c]" /> Web development + SEO
-                </span>
-                <span className="flex items-center gap-2">
-                  <Icon d={ICONS.check} className="h-4 w-4 text-[#ff8a5c]" /> Minchinabad, Pakistan
-                </span>
-              </div>
-            </div>
-
-            {/* hero visual card */}
-            <div className="portfolio-rise relative mx-auto w-full max-w-md" style={{ animationDelay: "120ms" }}>
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-[#ff512f]/40 via-[#dd2476]/25 to-transparent blur-xl"
-              />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#221019]/90 p-7 shadow-2xl shadow-black/40 backdrop-blur">
-                <div className="flex items-center justify-between">
-                  <RescueShield className="h-20 w-20 shadow-lg shadow-[#dd2476]/40" />
-                  <span className="badge bg-[#ff512f]/15 text-[#ffb59d]">1122</span>
-                </div>
-                <p className="mt-6 text-2xl font-extrabold text-white">Waseem Akram</p>
-                <p className="mt-1 text-sm font-medium text-[#c9ada6]">
-                  EMT &amp; Community Instructor
-                  <br />
-                  Rescue 1122 Minchinabad
-                </p>
-                {/* ECG line */}
-                <svg viewBox="0 0 320 60" className="mt-6 w-full" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="ecg" x1="0" x2="1">
-                      <stop offset="0%" stopColor="#ff512f" />
-                      <stop offset="100%" stopColor="#dd2476" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0 32 H70 l10-14 12 26 10-34 12 40 8-18 H190 l10-14 12 26 10-34 12 40 8-18 H320"
-                    fill="none"
-                    stroke="url(#ecg)"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="portfolio-ecg"
-                  />
-                </svg>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {["CPR", "First Aid", "Fire Safety", "Road Safety", "Web Dev", "SEO"].map(
-                    (chip) => (
-                      <span
-                        key={chip}
-                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[#f3e6e0]"
-                      >
-                        {chip}
-                      </span>
-                    ),
-                  )}
-                </div>
+              <div className="mt-10 flex flex-wrap gap-3">
+                {[
+                  ["600", "training photos & videos"],
+                  ["18", "training sessions"],
+                  ["50", "documented participants"],
+                  ["5", "training specialities"],
+                ].map(([num, label]) => (
+                  <span
+                    key={label}
+                    className="rounded-2xl border border-white/15 bg-[#180c12]/60 px-4 py-2.5 backdrop-blur"
+                  >
+                    <span className="bg-gradient-to-r from-[#ff512f] to-[#dd2476] bg-clip-text text-xl font-black text-transparent">
+                      {num}
+                    </span>{" "}
+                    <span className="text-xs font-semibold uppercase tracking-wide text-[#f3e6e0]">
+                      {label}
+                    </span>
+                  </span>
+                ))}
               </div>
             </div>
           </div>
         </section>
+
+        {/* ---------- photo strip running under the hero ---------- */}
+        <div className="relative overflow-hidden border-y border-white/5 bg-[#140910] py-3" aria-label="Training photos">
+          <div className="photo-marquee flex w-max gap-3 pr-3">
+            {[...PHOTO_STRIP, ...PHOTO_STRIP].map((src, i) => (
+              <a
+                key={`${src}-${i}`}
+                href="/media-gallery"
+                className="group relative block h-28 w-44 shrink-0 overflow-hidden rounded-2xl border border-white/10 transition hover:border-[#ff512f]/60 sm:h-32 sm:w-52"
+                aria-hidden={i >= PHOTO_STRIP.length}
+                tabIndex={i >= PHOTO_STRIP.length ? -1 : undefined}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={src}
+                  alt={i < PHOTO_STRIP.length ? "Edited Rescue 1122 training photo" : ""}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-[#180c12]/50 to-transparent" />
+              </a>
+            ))}
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#180c12] to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#180c12] to-transparent" />
+        </div>
 
         {/* ---------- marquee strip ---------- */}
         <div className="border-y border-white/5 bg-white/[0.03] py-4" aria-hidden="true">
