@@ -8,7 +8,8 @@ import MobileNav from "./MobileNav";
 /**
  * App chrome wrapper.
  *
- * Public routes (/, /portfolio, /login) render bare — no sidebar,
+ * Public routes (/, /portfolio, /media-gallery, /training-history,
+ * /demo, /login) render bare — no sidebar,
  * topbar or mobile nav — so traffic can view the public site and
  * Wasi can sign in from a separate login page. Every other route is
  * the private workspace and keeps the full shell.
@@ -19,6 +20,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/" ||
     pathname === "/portfolio" ||
     pathname.startsWith("/portfolio/") ||
+    pathname === "/media-gallery" ||
+    pathname === "/training-history" ||
+    pathname === "/demo" ||
     pathname === "/login";
 
   if (isPublic) {

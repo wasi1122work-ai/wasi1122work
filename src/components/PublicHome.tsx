@@ -174,9 +174,10 @@ export default function PublicHome() {
             </a>
             <nav className="hidden items-center gap-7 text-sm font-medium text-[#e7d5cf] md:flex" aria-label="Portfolio">
               <a className="transition hover:text-white" href="#training">Training</a>
+              <a className="transition hover:text-white" href="/media-gallery">Gallery</a>
+              <a className="transition hover:text-white" href="/training-history">Training History</a>
               <a className="transition hover:text-white" href="#web">Web &amp; SEO</a>
-              <a className="transition hover:text-white" href="#demo">Free Demo</a>
-              <a className="transition hover:text-white" href="#work">My Work</a>
+              <a className="transition hover:text-white" href="/demo">Demo</a>
               <a className="transition hover:text-white" href="#contact">Contact</a>
             </nav>
             <div className="flex items-center gap-2">
@@ -194,6 +195,27 @@ export default function PublicHome() {
               </a>
             </div>
           </div>
+          <nav
+            className="flex gap-1 overflow-x-auto px-4 pb-3 text-sm font-medium text-[#e7d5cf] md:hidden"
+            aria-label="Portfolio mobile"
+          >
+            {[
+              { href: "#training", label: "Training" },
+              { href: "/media-gallery", label: "Gallery" },
+              { href: "/training-history", label: "Training History" },
+              { href: "#web", label: "Web & SEO" },
+              { href: "/demo", label: "Demo" },
+              { href: "#contact", label: "Contact" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="whitespace-nowrap rounded-full bg-white/5 px-3 py-1.5"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
         </header>
 
         {/* ---------- hero ---------- */}
@@ -359,6 +381,56 @@ export default function PublicHome() {
                 <Icon d={ICONS.mail} className="h-4 w-4" /> {EMAIL}
               </a>
             </article>
+          </div>
+        </section>
+
+        {/* ---------- featured training gallery strip ---------- */}
+        <section id="gallery" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-20 sm:px-6">
+          <SectionHeading
+            eyebrow="Training Gallery"
+            title="From the training ground"
+            sub="Professionally edited featured photos from November–December 2026 sessions — the full archive holds 567 photos and 33 videos."
+          />
+          <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {[
+              { src: "/media/featured/2026-12-11-1.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
+              { src: "/media/featured/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
+              { src: "/media/featured/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
+              { src: "/media/featured/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
+              { src: "/media/featured/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
+              { src: "/media/featured/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
+              { src: "/media/featured/2026-12-02-1.webp", label: "CPR & First Aid Session", href: "/media-gallery?date=2026-12-02" },
+              { src: "/media/featured/2026-11-16-2.webp", label: "Awareness", href: "/media-gallery?category=Awareness" },
+            ].map((photo) => (
+              <a
+                key={photo.src}
+                href={photo.href}
+                className="group relative block overflow-hidden rounded-3xl border border-white/10 transition hover:border-[#ff512f]/50"
+              >
+                <span className="relative block aspect-[4/3]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photo.src}
+                    alt={`${photo.label} — edited featured training photo`}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#180c12]/90 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-4 right-4 font-display text-sm font-bold text-white sm:text-base">
+                    {photo.label}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <a href="/media-gallery" className="btn-primary text-base">
+              View full gallery (600 items)
+              <Icon d={ICONS.arrow} className="h-4 w-4" />
+            </a>
+            <a href="/training-history" className="btn-ghost text-base">
+              Training history &amp; attendance
+            </a>
           </div>
         </section>
 

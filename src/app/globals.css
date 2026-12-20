@@ -130,6 +130,12 @@ h3 {
   }
 }
 
+/* Public media archive: consistent in-browser enhancement for Drive
+   thumbnails (featured photos are pre-edited WebP and skip this). */
+.media-enhanced {
+  filter: contrast(1.06) saturate(1.14) brightness(1.02) sepia(0.08);
+}
+
 /* Public portfolio (/portfolio) — smooth scroll + gentle motion */
 html {
   scroll-behavior: smooth;

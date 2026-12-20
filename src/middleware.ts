@@ -2,7 +2,8 @@
 //
 // Pages: unauthenticated visits redirect to /login.
 // API routes: unauthenticated calls get a 401 JSON response.
-// Public: /, /login, /portfolio, /api/auth/login, /api/auth/logout,
+// Public: /, /login, /portfolio, /media-gallery, /training-history, /demo,
+// /api/auth/login, /api/auth/logout,
 // /api/drive/callback
 // and public assets (/_next/*, /favicon.ico, /icons/*, image/font files).
 //
@@ -23,6 +24,9 @@ const PUBLIC_PATHS = new Set([
   "/",
   "/login",
   "/portfolio",
+  "/media-gallery",
+  "/training-history",
+  "/demo",
   "/api/auth/login",
   "/api/auth/logout",
   "/api/drive/callback",
