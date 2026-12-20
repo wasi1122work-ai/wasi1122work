@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
-import TopBar from "@/components/TopBar";
-import MobileNav from "@/components/MobileNav";
+import AppShell from "@/components/AppShell";
 import SwRegister from "@/components/SwRegister";
 
 export const metadata: Metadata = {
@@ -36,12 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="min-h-screen bg-navy-950 font-sans text-slate-100 antialiased">
         <SwRegister />
-        <Sidebar />
-        <div className="lg:pl-64">
-          <TopBar />
-          <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-5 sm:px-6 lg:pb-10">{children}</main>
-        </div>
-        <MobileNav />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

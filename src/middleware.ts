@@ -2,7 +2,8 @@
 //
 // Pages: unauthenticated visits redirect to /login.
 // API routes: unauthenticated calls get a 401 JSON response.
-// Public: /login, /api/auth/login, /api/auth/logout, /api/drive/callback
+// Public: /login, /portfolio, /api/auth/login, /api/auth/logout,
+// /api/drive/callback
 // and public assets (/_next/*, /favicon.ico, /icons/*, image/font files).
 //
 // This middleware only checks that a session cookie is PRESENT and well
@@ -20,6 +21,7 @@ import { SESSION_COOKIE } from "./lib/constants";
 
 const PUBLIC_PATHS = new Set([
   "/login",
+  "/portfolio",
   "/api/auth/login",
   "/api/auth/logout",
   "/api/drive/callback",

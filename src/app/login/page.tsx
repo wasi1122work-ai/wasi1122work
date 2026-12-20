@@ -77,6 +77,18 @@ export default function LoginPage() {
           Sirf Wasi ka account — apna kaam safe aur private rakhein.
         </p>
       </form>
+
+      <a
+        href="/portfolio"
+        className="card-pad mt-4 block text-center transition hover:border-[#ff512f]/50"
+      >
+        <span className="block text-sm font-bold text-white">
+          Waseem Akram — Portfolio
+        </span>
+        <span className="mt-1 block text-sm text-slate-400">
+          Website banwani hai? Pehle free demo dekho, pasand aaye to order karo →
+        </span>
+      </a>
     </div>
   );
 }

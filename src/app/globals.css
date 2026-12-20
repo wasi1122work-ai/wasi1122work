@@ -117,3 +117,34 @@ body {
     box-shadow: none !important;
   }
 }
+
+/* Public portfolio (/portfolio) — smooth scroll + gentle motion */
+html {
+  scroll-behavior: smooth;
+}
+@keyframes portfolio-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.portfolio-rise {
+  animation: portfolio-rise 0.7s ease-out both;
+}
+@keyframes portfolio-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.portfolio-marquee {
+  animation: portfolio-marquee 28s linear infinite;
+}
+@keyframes portfolio-ecg {
+  from { stroke-dashoffset: 640; }
+  to { stroke-dashoffset: 0; }
+}
+.portfolio-ecg {
+  stroke-dasharray: 640;
+  animation: portfolio-ecg 3.2s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .portfolio-rise, .portfolio-marquee, .portfolio-ecg { animation: none; }
+}
