@@ -8,11 +8,11 @@ import { NAV_SECTIONS } from "./nav";
 function Logo() {
   return (
     <Link href="/dashboard" className="flex items-center gap-3 px-2 py-1">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-lg font-black text-white shadow-lg shadow-blue-900/50">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 font-display text-lg font-black tracking-wide text-white shadow-lg shadow-blue-900/50">
         1122
       </span>
       <span className="leading-tight">
-        <span className="block text-sm font-bold text-white">Rescue Workspace</span>
+        <span className="block font-display text-sm font-bold tracking-wide text-white">Rescue Workspace</span>
         <span className="block text-xs font-semibold tracking-widest text-orange-400">1122 • MINCHINABAD</span>
       </span>
     </Link>

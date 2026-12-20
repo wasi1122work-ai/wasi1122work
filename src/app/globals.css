@@ -33,8 +33,9 @@
   --color-slate-300: #e7d5cf;
   --color-slate-400: #c9ada6;
   --color-slate-500: #ab8f88;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cinzel), "Times New Roman", serif;
 }
 
 html {
@@ -50,6 +51,17 @@ body {
   color: #faf3f0;
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Citrine luxury headings: Cinzel with letter-spacing, public + dashboard.
+   Long headings wrap safely on mobile instead of overflowing. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 @layer components {

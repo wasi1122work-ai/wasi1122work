@@ -1,7 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import SwRegister from "@/components/SwRegister";
+
+/* Citrine luxury style chosen by Wasi: Cinzel display headings + Inter body. */
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Rescue Workspace 1122",
@@ -31,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${cinzel.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-navy-950 font-sans text-slate-100 antialiased">
         <SwRegister />
         <AppShell>{children}</AppShell>
