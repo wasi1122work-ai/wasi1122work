@@ -156,6 +156,7 @@ export const backupRestoreSchema = z.object({
           .object({
             id: z.number().int().positive().optional(),
             driveFileId: z.string().nullable().optional(),
+            driveAccountId: z.string().nullable().optional(),
             filename: z.string().min(1).max(500),
             mimeType: z.string().max(200),
             sizeBytes: z.number().int().min(0),

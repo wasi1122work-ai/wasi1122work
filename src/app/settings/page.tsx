@@ -60,12 +60,12 @@ export default function SettingsPage() {
     }
   }
 
-  async function handleDisconnect() {
-    if (!window.confirm("Google Drive disconnect kar dein? Files Drive par rahengi, app se link toot jayega.")) return;
+  async function handleDisconnect(accountId: string, email: string | null) {
+    if (!window.confirm(`${email ?? "Ye Drive account"} disconnect kar dein? Files Drive par rahengi, app se link toot jayega.`)) return;
     setBusy(true);
     try {
-      await disconnectDrive();
-      setNotice("Google Drive disconnected.");
+      await disconnectDrive(accountId);
+      setNotice("Drive account disconnected.");
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not disconnect Drive.");
@@ -127,28 +127,65 @@ export default function SettingsPage() {
       )}
 
       <section className="card-pad mb-4">
-        <SectionTitle>Google Drive</SectionTitle>
+        <SectionTitle>Google Drive accounts</SectionTitle>
         <p className="text-sm text-slate-300">
           Status:{" "}
           <strong className={drive?.connected ? "text-emerald-300" : "text-orange-300"}>
-            {drive?.connected ? "Connected" : "Not connected"}
+            {drive?.connected ? `${drive.accounts.length} account${drive.accounts.length > 1 ? "s" : ""} connected` : "Not connected"}
           </strong>
-          {drive?.email ? ` — ${drive.email}` : ""}
         </p>
         <p className="mt-1 text-xs leading-relaxed text-slate-500">
-          Photos, videos aur documents Google Drive par save hote hain. Connect karne se pehle Google account se sign in hoga.
+          Photos, videos aur documents Google Drive par save hote hain. Har free Google account ki 15 GB jagah milti hai — zyada accounts jodne se total jagah barh jati hai. Upload khud us account mein jata hai jahan jagah ho.
         </p>
+        {drive && drive.accounts.length > 0 && (
+          <ul className="mt-4 space-y-3">
+            {drive.accounts.map((account) => {
+              const pct =
+                account.quotaTotalBytes && account.quotaTotalBytes > 0 && account.quotaUsedBytes !== null
+                  ? Math.min(100, Math.round((account.quotaUsedBytes / account.quotaTotalBytes) * 100))
+                  : null;
+              return (
+                <li key={account.id} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-medium text-slate-200">{account.email ?? "Google Drive account"}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleDisconnect(account.id, account.email)}
+                      className="btn-danger"
+                      disabled={busy}
+                    >
+                      Disconnect
+                    </button>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {account.quotaUsedBytes !== null ? formatBytes(account.quotaUsedBytes) : "?"} used
+                    {account.quotaTotalBytes ? ` of ${formatBytes(account.quotaTotalBytes)}` : ""}
+                    {pct !== null ? ` (${pct}%)` : ""}
+                  </p>
+                  {pct !== null && (
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                      <div
+                        className={`h-full rounded-full ${pct >= 90 ? "bg-red-500" : pct >= 75 ? "bg-orange-500" : "bg-sky-500"}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
-          {drive?.connected ? (
-            <button type="button" onClick={handleDisconnect} className="btn-danger" disabled={busy}>
-              {busy ? "Please wait…" : "Disconnect Drive"}
-            </button>
-          ) : (
-            <button type="button" onClick={handleConnect} className="btn-primary" disabled={busy}>
-              <Icon name="shield" className="h-4 w-4" /> {busy ? "Please wait…" : "Connect Google Drive"}
-            </button>
-          )}
+          <button type="button" onClick={handleConnect} className="btn-primary" disabled={busy}>
+            <Icon name="shield" className="h-4 w-4" />{" "}
+            {busy ? "Please wait…" : drive?.connected ? "Add another Drive account" : "Connect Google Drive"}
+          </button>
         </div>
+        {drive?.connected && (
+          <p className="mt-2 text-xs leading-relaxed text-slate-500">
+            Doosra account jodne ke liye Google screen par doosra Gmail account choose karein.
+          </p>
+        )}
       </section>
 
       <section className="card-pad mb-4">
@@ -170,7 +207,7 @@ export default function SettingsPage() {
         {quotaPct !== null && quotaPct >= 75 && quotaPct < 90 && (
           <p className="mt-2 text-sm text-orange-300">Storage 75% se zyada bhar gaya hai.</p>
         )}
-        <p className="mt-2 text-xs text-slate-500">Storage provider: Google Drive{drive?.rootFolderId ? " • Rescue Workspace 1122 folder" : ""}</p>
+        <p className="mt-2 text-xs text-slate-500">Storage provider: Google Drive{drive && drive.accounts.length > 1 ? ` • ${drive.accounts.length} accounts combined` : drive?.rootFolderId ? " • Rescue Workspace 1122 folder" : ""}</p>
       </section>
 
       <section className="card-pad mb-4">

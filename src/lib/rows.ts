@@ -134,6 +134,7 @@ export function mapEvent(row: EventRow): EventItem {
 export interface MediaRow {
   id: number;
   drive_file_id: string | null;
+  drive_account_id?: string | null;
   filename: string;
   mime_type: string;
   size_bytes: number;
@@ -150,6 +151,7 @@ export function mapMedia(row: MediaRow): MediaFile {
   return {
     id: row.id,
     driveFileId: row.drive_file_id ?? null,
+    driveAccountId: row.drive_account_id ?? null,
     filename: row.filename,
     mimeType: row.mime_type,
     sizeBytes: row.size_bytes,

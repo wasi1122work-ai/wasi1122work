@@ -1,4 +1,5 @@
-// POST /api/drive/disconnect — clears Drive tokens from D1.
+// POST /api/drive/disconnect — clears one account's Drive tokens from D1
+// (body { accountId }); without accountId, disconnects every account.
 // NEVER deletes any files from Google Drive.
 
 import { NextRequest } from "next/server";
@@ -15,8 +16,10 @@ export const runtime = "edge";
 export async function POST(req: NextRequest): Promise<Response> {
   try {
     await requireAuth(req);
-    await clearDriveTokens();
-    return jsonOk({ ok: true, connected: false });
+    const body = (await req.json().catch(() => null)) as { accountId?: unknown } | null;
+    const accountId = typeof body?.accountId === "string" ? body.accountId : null;
+    await clearDriveTokens(accountId);
+    return jsonOk({ ok: true });
   } catch (err) {
     return toErrorResponse(err);
   }

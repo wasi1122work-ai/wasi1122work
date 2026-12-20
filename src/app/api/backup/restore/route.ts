@@ -11,6 +11,7 @@
 import { NextRequest } from "next/server";
 import { requireAuth } from "@/lib/auth";
 import { run } from "@/lib/db";
+import { ensureMediaAccountColumn } from "@/lib/drive-accounts";
 import { jsonError, jsonOk, nowIso, stringifyJson, toErrorResponse } from "@/lib/utils";
 import { backupRestoreSchema } from "@/lib/validation";
 
@@ -108,13 +109,14 @@ export async function POST(req: NextRequest): Promise<Response> {
     }
     counts.events = t.events.length;
 
+    await ensureMediaAccountColumn();
     for (const m of t.media_files) {
       await insert(
         `INSERT INTO media_files
-           (id, user_id, drive_file_id, filename, mime_type, size_bytes, kind, folder, tags, journal_id, training_id, event_id, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           (id, user_id, drive_file_id, drive_account_id, filename, mime_type, size_bytes, kind, folder, tags, journal_id, training_id, event_id, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          m.id ?? null, user.id, m.driveFileId ?? null, m.filename, m.mimeType,
+          m.id ?? null, user.id, m.driveFileId ?? null, m.driveAccountId ?? null, m.filename, m.mimeType,
           m.sizeBytes, m.kind, m.folder, stringifyJson(m.tags),
           m.journalId ?? null, m.trainingId ?? null, m.eventId ?? null,
           m.createdAt ?? now,

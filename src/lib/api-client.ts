@@ -261,8 +261,12 @@ export const aiCaption = (d: { title: string; description: string; platform: str
 // ---------- Drive ----------
 export const getDriveStatus = () => req<DriveStatus>("/api/drive/status");
 export const getDriveAuthUrl = () => req<{ url: string }>("/api/drive/auth-url");
-export const disconnectDrive = () =>
-  req<{ ok: boolean }>("/api/drive/disconnect", { method: "POST" });
+export const disconnectDrive = (accountId?: string) =>
+  req<{ ok: boolean }>("/api/drive/disconnect", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(accountId ? { accountId } : {}),
+  });
 
 // ---------- Backup ----------
 export const getBackupStatus = () => req<BackupStatus>("/api/backup/status");

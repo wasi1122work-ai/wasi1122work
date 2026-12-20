@@ -98,6 +98,8 @@ export interface EventItem {
 export interface MediaFile {
   id: number;
   driveFileId: string | null;
+  /** Which connected Drive account holds the file (null = legacy/first). */
+  driveAccountId: string | null;
   filename: string;
   mimeType: string;
   sizeBytes: number;
@@ -142,12 +144,24 @@ export interface DashboardStats {
   upcomingEvents: EventItem[];
 }
 
-export interface DriveStatus {
-  connected: boolean;
+export interface DriveAccountStatus {
+  id: string;
   email: string | null;
   quotaUsedBytes: number | null;
   quotaTotalBytes: number | null;
   rootFolderId: string | null;
+  connectedAt: string;
+}
+
+export interface DriveStatus {
+  connected: boolean;
+  /** First connected account's email (kept for older UI). */
+  email: string | null;
+  /** Combined quota across all connected accounts. */
+  quotaUsedBytes: number | null;
+  quotaTotalBytes: number | null;
+  rootFolderId: string | null;
+  accounts: DriveAccountStatus[];
 }
 
 export interface BackupStatus {

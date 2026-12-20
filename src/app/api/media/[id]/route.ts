@@ -40,7 +40,7 @@ export async function GET(req: NextRequest, ctx: Ctx): Promise<Response> {
     if (!row) return jsonError(404, "Media file not found.");
     if (!row.drive_file_id) return jsonError(404, "This media file has no stored copy.");
     const provider = await getStorageProvider();
-    const file = await provider.download(row.drive_file_id);
+    const file = await provider.download(row.drive_file_id, row.drive_account_id ?? null);
     const filename = file.filename || row.filename;
     const headers = new Headers();
     headers.set("Content-Type", file.mimeType || row.mime_type);
@@ -69,7 +69,7 @@ export async function DELETE(req: NextRequest, ctx: Ctx): Promise<Response> {
       const provider = await getStorageProvider();
       // Best effort on the provider side: a file already gone from Drive
       // (404) must not block removing the DB row.
-      await provider.delete(row.drive_file_id).catch(() => undefined);
+      await provider.delete(row.drive_file_id, row.drive_account_id ?? null).catch(() => undefined);
     }
     await run("DELETE FROM media_files WHERE id = ? AND user_id = ?", [id, user.id]);
     return jsonOk({ ok: true });

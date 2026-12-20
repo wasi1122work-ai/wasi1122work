@@ -12,7 +12,8 @@
 // The refresh token lives in the D1 settings table — D1 is private to this
 // Cloudflare account, and only server-side code ever reads it.
 
-import { getServerEnv, getSetting } from "../db";
+import { getServerEnv } from "../db";
+import type { DriveAccount } from "../drive-accounts";
 import type { StorageFile, StorageProvider, UploadInput, UploadResult } from "./index";
 
 const DRIVE_API = "https://www.googleapis.com/drive/v3";
@@ -51,7 +52,7 @@ export function buildAuthUrl(): string {
     response_type: "code",
     scope: DRIVE_SCOPES,
     access_type: "offline",
-    prompt: "consent",
+    prompt: "select_account consent",
   });
   return `${OAUTH_AUTH_URL}?${params.toString()}`;
 }
@@ -108,39 +109,50 @@ export async function refreshAccessToken(refreshToken: string): Promise<string> 
   return data.access_token as string;
 }
 
-async function getStoredRefreshToken(): Promise<string> {
-  const token = await getSetting("drive_refresh_token");
-  if (!token) throw new Error("Google Drive is not connected. Connect it in Settings first.");
-  return token;
-}
-
-/** fetch() wrapper: adds the access token, refreshes once on 401 and retries. */
-async function driveFetch(path: string, init: RequestInit = {}): Promise<Response> {
-  const token = await refreshAccessToken(await getStoredRefreshToken());
-  const headers = new Headers(init.headers);
-  headers.set("Authorization", `Bearer ${token}`);
-  let res = await fetch(`${DRIVE_API}${path}`, { ...init, headers });
-  if (res.status === 401) {
-    const fresh = await refreshAccessToken(await getStoredRefreshToken());
-    headers.set("Authorization", `Bearer ${fresh}`);
-    res = await fetch(`${DRIVE_API}${path}`, { ...init, headers });
+/** Create the "RESCUE WORKSPACE 1122" root folder in one account's Drive. */
+export async function createRootFolder(refreshToken: string): Promise<string> {
+  const accessToken = await refreshAccessToken(refreshToken);
+  const res = await fetch(`${DRIVE_API}/files?fields=id`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "RESCUE WORKSPACE 1122", mimeType: "application/vnd.google-apps.folder" }),
+  });
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!res.ok || typeof data.id !== "string") {
+    throw new Error("Could not create the Drive folder for uploads.");
   }
-  return res;
+  return data.id as string;
 }
 
 export class GoogleDriveProvider implements StorageProvider {
   readonly name = "google-drive";
 
-  private async rootFolderId(): Promise<string | undefined> {
-    const id =
-      (await getSetting("drive_root_folder_id")) ??
-      getServerEnv("GOOGLE_DRIVE_ROOT_FOLDER_ID") ??
-      undefined;
-    return id || undefined;
+  constructor(private account: DriveAccount) {}
+
+  get accountId(): string {
+    return this.account.id;
+  }
+
+  /** fetch() wrapper: adds this account's access token, refreshes once on 401. */
+  private async driveFetch(path: string, init: RequestInit = {}): Promise<Response> {
+    const token = await refreshAccessToken(this.account.refreshToken);
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", `Bearer ${token}`);
+    let res = await fetch(`${DRIVE_API}${path}`, { ...init, headers });
+    if (res.status === 401) {
+      const fresh = await refreshAccessToken(this.account.refreshToken);
+      headers.set("Authorization", `Bearer ${fresh}`);
+      res = await fetch(`${DRIVE_API}${path}`, { ...init, headers });
+    }
+    return res;
+  }
+
+  private rootFolderId(): string | undefined {
+    return this.account.rootFolderId ?? getServerEnv("GOOGLE_DRIVE_ROOT_FOLDER_ID") ?? undefined;
   }
 
   async upload(input: UploadInput): Promise<UploadResult> {
-    const parents = await this.rootFolderId();
+    const parents = this.rootFolderId();
     const metadata: Record<string, unknown> = {
       name: input.filename,
       mimeType: input.mimeType,
@@ -160,7 +172,7 @@ export class GoogleDriveProvider implements StorageProvider {
       body.set(part, offset);
       offset += part.length;
     }
-    const res = await driveFetch("/files?uploadType=multipart&fields=id,size", {
+    const res = await this.driveFetch("/files?uploadType=multipart&fields=id,size", {
       method: "POST",
       headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
       body,
@@ -170,15 +182,16 @@ export class GoogleDriveProvider implements StorageProvider {
       throw new Error("Upload to Google Drive failed. Please try again.");
     }
     return {
+      accountId: this.account.id,
       providerFileId: data.id as string,
       sizeBytes: typeof data.size === "string" ? Number(data.size) : input.bytes.length,
     };
   }
 
   async download(providerFileId: string): Promise<{ bytes: Uint8Array; mimeType: string; filename: string }> {
-    const metaRes = await driveFetch(`/files/${encodeURIComponent(providerFileId)}?fields=name,mimeType`);
+    const metaRes = await this.driveFetch(`/files/${encodeURIComponent(providerFileId)}?fields=name,mimeType`);
     const meta = (await metaRes.json().catch(() => ({}))) as Record<string, unknown>;
-    const res = await driveFetch(`/files/${encodeURIComponent(providerFileId)}?alt=media`);
+    const res = await this.driveFetch(`/files/${encodeURIComponent(providerFileId)}?alt=media`);
     if (!res.ok) throw new Error("Could not download that file from Google Drive.");
     const buf = new Uint8Array(await res.arrayBuffer());
     return {
@@ -189,14 +202,14 @@ export class GoogleDriveProvider implements StorageProvider {
   }
 
   async delete(providerFileId: string): Promise<void> {
-    const res = await driveFetch(`/files/${encodeURIComponent(providerFileId)}`, { method: "DELETE" });
+    const res = await this.driveFetch(`/files/${encodeURIComponent(providerFileId)}`, { method: "DELETE" });
     if (!res.ok && res.status !== 404) {
       throw new Error("Could not delete that file from Google Drive.");
     }
   }
 
   async getQuota(): Promise<{ usedBytes: number; quotaBytes: number | null }> {
-    const res = await driveFetch("/about?fields=storageQuota");
+    const res = await this.driveFetch("/about?fields=storageQuota");
     const data = (await res.json().catch(() => ({}))) as {
       storageQuota?: { usage?: string; limit?: string };
     };
@@ -207,7 +220,7 @@ export class GoogleDriveProvider implements StorageProvider {
   }
 
   async list(folder?: string): Promise<StorageFile[]> {
-    const parent = folder ?? (await this.rootFolderId());
+    const parent = folder ?? this.rootFolderId();
     const q = parent
       ? `'${parent}' in parents and trashed = false`
       : "trashed = false";
@@ -216,7 +229,7 @@ export class GoogleDriveProvider implements StorageProvider {
       fields: "files(id,name,mimeType,size)",
       pageSize: "100",
     });
-    const res = await driveFetch(`/files?${params.toString()}`);
+    const res = await this.driveFetch(`/files?${params.toString()}`);
     const data = (await res.json().catch(() => ({}))) as {
       files?: { id: string; name: string; mimeType: string; size?: string }[];
     };
@@ -230,7 +243,3 @@ export class GoogleDriveProvider implements StorageProvider {
   }
 }
 
-/** Small helper used by drive.ts to read quota without a full provider. */
-export async function driveQuota(): Promise<{ usedBytes: number; quotaBytes: number | null }> {
-  return new GoogleDriveProvider().getQuota();
-}

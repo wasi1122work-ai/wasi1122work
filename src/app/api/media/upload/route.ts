@@ -8,8 +8,8 @@ import { NextRequest } from "next/server";
 import { requireAuth } from "@/lib/auth";
 import { queryAll, run } from "@/lib/db";
 import { mapMedia, type MediaRow } from "@/lib/rows";
-import { getStorageProvider, isDriveConnected } from "@/lib/storage/index";
-import { getOrCreateRootFolder } from "@/lib/drive";
+import { getStorageProvider } from "@/lib/storage/index";
+import { ensureMediaAccountColumn } from "@/lib/drive-accounts";
 import { jsonError, jsonOk, nowIso, stringifyJson, toErrorResponse } from "@/lib/utils";
 import { mediaMetaSchema } from "@/lib/validation";
 import { MAX_FILE_BYTES } from "@/lib/constants";
@@ -102,27 +102,8 @@ export async function POST(req: NextRequest): Promise<Response> {
 
     const provider = await getStorageProvider();
 
-    // Stop safely when the Drive quota is full — never delete media to make room.
-    try {
-      const quota = await provider.getQuota();
-      if (quota.quotaBytes !== null && quota.usedBytes + bytes.length > quota.quotaBytes) {
-        return jsonError(
-          507,
-          "Google Drive is full — there is not enough space for this file. Free up space in Drive or connect a different account, then try again. Nothing was deleted.",
-        );
-      }
-    } catch (err) {
-      // A quota read failure on Drive should not block the upload outright
-      // when Drive is connected (the upload itself will surface real errors);
-      // but if the provider is NotConfigured, getQuota succeeds (0/null).
-      if (provider.name === "not-configured") throw err;
-    }
-
-    // Ensure the Drive root folder exists before uploading there.
-    if (await isDriveConnected()) {
-      await getOrCreateRootFolder();
-    }
-
+    // The provider picks a connected Drive account with enough free space
+    // (507 when every account is full) — media is never deleted to make room.
     const filename = uploadFile.name || "upload";
     const result = await provider.upload({
       filename,
@@ -132,13 +113,15 @@ export async function POST(req: NextRequest): Promise<Response> {
     });
 
     const now = nowIso();
+    await ensureMediaAccountColumn();
     const res = await run(
       `INSERT INTO media_files
-         (user_id, drive_file_id, filename, mime_type, size_bytes, kind, folder, tags, journal_id, training_id, event_id, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (user_id, drive_file_id, drive_account_id, filename, mime_type, size_bytes, kind, folder, tags, journal_id, training_id, event_id, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         user.id,
         result.providerFileId,
+        result.accountId ?? null,
         filename,
         uploadFile.type || "application/octet-stream",
         result.sizeBytes,
