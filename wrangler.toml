@@ -15,4 +15,5 @@ database_name = "rescue-workspace-1122"
 database_id = "c064c058-59b8-4373-922c-d1613ca7abe7"
 
 [vars]
+ADMIN_USERNAME = "admin"
 NEXT_PUBLIC_APP_URL = "https://rescue-workspace-1122.pages.dev"
