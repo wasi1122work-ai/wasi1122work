@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 const FEATURES = [
   {
     title: "Public Media Gallery",
-    text: "Hundreds of photos and videos, filterable by category, date and type — with a full-screen viewer. This demo uses my real Rescue 1122 archive: 600 items, live right now.",
+    text: "Hundreds of photos and videos, filterable by category, date and type — with a full-screen viewer. This demo uses my real Rescue 1122 archive: 599 items, live right now.",
     href: "/media-gallery",
     cta: "Open the live gallery",
   },
