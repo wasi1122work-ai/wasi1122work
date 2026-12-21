@@ -288,8 +288,8 @@ export default function PublicHome() {
               </div>
               <div className="mt-10 flex flex-wrap gap-3">
                 {[
-                  ["600", "training photos & videos"],
-                  ["18", "training sessions"],
+                  ["599", "training photos & videos"],
+                  ["17", "training sessions"],
                   ["50", "documented participants"],
                   ["5", "training specialities"],
                 ].map(([num, label]) => (
@@ -404,7 +404,7 @@ export default function PublicHome() {
           <SectionHeading
             eyebrow="Training Gallery"
             title="From the training ground"
-            sub="Professionally edited featured photos from November–December 2026 sessions — the full archive holds 567 photos and 33 videos."
+            sub="Professionally edited featured photos from November–December 2026 sessions — the full archive holds 566 photos and 33 videos."
           />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
@@ -440,7 +440,7 @@ export default function PublicHome() {
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href="/media-gallery" className="btn-primary text-base">
-              View full gallery (600 items)
+              View full gallery (599 items)
               <Icon d={ICONS.arrow} className="h-4 w-4" />
             </a>
             <a href="/training-history" className="btn-ghost text-base">
