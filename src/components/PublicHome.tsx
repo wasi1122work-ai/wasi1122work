@@ -6,10 +6,11 @@ const WORKSPACE_URL = "https://wasi1122.pages.dev";
 
 /* Best edited featured photos — hero slideshow at the very top */
 const HERO_SLIDES: HeroSlide[] = [
-  { src: "/media/featured-v3/2026-12-11-4.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
-  { src: "/media/featured-v3/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
-  { src: "/media/featured-v3/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
-  { src: "/media/featured-v3/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
+  { src: "/media/featured-v3/2026-11-16-1.webp", label: "CERT Challenge — Flag Teams", href: "/media-gallery?category=CERT%20Challenge" },
+  { src: "/media/featured-v3/2026-11-17-1.webp", label: "CERT Challenge — Teams Line-Up", href: "/media-gallery?category=CERT%20Challenge" },
+  { src: "/media/featured-v3/2026-12-11-4.webp", label: "CPR Training", href: "/media-gallery?category=CPR%20Training" },
+  { src: "/media/featured-v3/2026-11-28-1.webp", label: "RSC Training — Fire Extinguisher", href: "/media-gallery?category=RSC%20Training" },
+  { src: "/media/featured-v3/2026-12-09-2.webp", label: "CADRE Training", href: "/media-gallery?category=CADRE%20Training" },
   { src: "/media/featured-v3/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
   { src: "/media/featured-v3/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
 ];
@@ -399,14 +400,14 @@ export default function PublicHome() {
           />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
-              { src: "/media/featured-v3/2026-12-11-4.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
-              { src: "/media/featured-v3/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
-              { src: "/media/featured-v3/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
-              { src: "/media/featured-v3/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
+              { src: "/media/featured-v3/2026-12-11-4.webp", label: "CPR Training", href: "/media-gallery?category=CPR%20Training" },
+              { src: "/media/featured-v3/2026-11-28-1.webp", label: "RSC Training", href: "/media-gallery?category=RSC%20Training" },
+              { src: "/media/featured-v3/2026-12-09-2.webp", label: "CADRE Training", href: "/media-gallery?category=CADRE%20Training" },
+              { src: "/media/featured-v3/2026-11-16-1.webp", label: "CERT Challenge", href: "/media-gallery?category=CERT%20Challenge" },
               { src: "/media/featured-v3/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
               { src: "/media/featured-v3/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
               { src: "/media/featured-v3/2026-12-02-3.webp", label: "CPR & First Aid Session", href: "/media-gallery?date=2026-12-02" },
-              { src: "/media/featured-v3/2026-11-16-2.webp", label: "Awareness", href: "/media-gallery?category=Awareness" },
+              { src: "/media/featured-v3/2026-11-16-2.webp", label: "CERT Challenge", href: "/media-gallery?category=CERT%20Challenge" },
             ].map((photo) => (
               <a
                 key={photo.src}

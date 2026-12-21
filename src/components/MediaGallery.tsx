@@ -5,6 +5,7 @@ import {
   CATEGORIES,
   MEDIA_ITEMS,
   MEDIA_SESSIONS,
+  SESSION_FACTS,
   categoryCount,
   formatDate,
   previewUrl,
@@ -71,7 +72,7 @@ export default function MediaGallery({
     <>
       {/* ---------- category cards ---------- */}
       <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6" aria-label="Categories">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((cat) => {
             const active = category === cat.name;
             return (
@@ -86,7 +87,7 @@ export default function MediaGallery({
                     : "border-white/10 hover:border-[#ff512f]/40"
                 } bg-[#221019]/80`}
               >
-                <span className="relative block aspect-[16/10] overflow-hidden">
+                <span className="relative block aspect-[16/11] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cat.cover}
@@ -98,11 +99,16 @@ export default function MediaGallery({
                   <span className="badge absolute right-3 top-3 bg-[#180c12]/80 text-[#ffb59d]">
                     {categoryCount(cat.name)} items
                   </span>
-                  <span className="absolute bottom-3 left-4 right-4 font-display text-base font-bold text-white sm:text-lg">
-                    {cat.name}
+                  <span className="absolute bottom-4 left-5 right-5">
+                    <span className="block font-display text-2xl font-black tracking-wide text-white drop-shadow-lg">
+                      {cat.name}
+                    </span>
+                    <span className="mt-2 inline-flex rounded-full bg-gradient-to-r from-[#ff512f] to-[#dd2476] px-3 py-1 text-xs font-bold text-white">
+                      Open folder →
+                    </span>
                   </span>
                 </span>
-                <span className="block px-4 py-3 text-xs leading-relaxed text-[#c9ada6] sm:text-sm">
+                <span className="block px-5 py-4 text-sm leading-relaxed text-[#c9ada6]">
                   {cat.blurb}
                 </span>
               </button>
@@ -229,7 +235,23 @@ export default function MediaGallery({
         ) : (
           <>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-              {filtered.slice(0, visible).map((item, idx) => (
+              {filtered.slice(0, visible).flatMap((item, idx, arr) => {
+                const showHeading = idx === 0 || arr[idx - 1].date !== item.date;
+                const facts = SESSION_FACTS[item.date];
+                const heading = showHeading ? (
+                  <div key={`h-${item.date}`} className="col-span-full mt-6 first:mt-0">
+                    <h3 className="font-display text-xl font-black text-white">
+                      {formatDate(item.date)}
+                      <span className="ml-3 align-middle text-xs font-bold uppercase tracking-widest text-[#ff8a5c]">
+                        {facts?.program ?? item.categories.join(" • ")}
+                      </span>
+                    </h3>
+                    <p className="mt-1 text-sm text-[#c9ada6]">
+                      {facts?.venue ?? "Minchinabad, District Bahawalnagar"} • {item.dateStatus}
+                    </p>
+                  </div>
+                ) : null;
+                return [heading, (
                 <button
                   key={item.id}
                   type="button"
@@ -271,7 +293,8 @@ export default function MediaGallery({
                     </span>
                   </span>
                 </button>
-              ))}
+                )];
+              })}
             </div>
             {visible < filtered.length ? (
               <div className="mt-10 text-center">

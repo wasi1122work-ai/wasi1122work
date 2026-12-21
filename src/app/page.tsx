@@ -47,7 +47,7 @@ export default function HomePage() {
   return (
     <>
       {/* Preload the first hero photo so the top impression is instant */}
-      <link rel="preload" as="image" href="/media/featured-v3/2026-12-11-4.webp" fetchPriority="high" />
+      <link rel="preload" as="image" href="/media/featured-v3/2026-11-16-1.webp" fetchPriority="high" />
       <PublicHome />
     </>
   );

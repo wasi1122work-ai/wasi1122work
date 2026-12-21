@@ -38,8 +38,41 @@ export type MediaSession = {
   featured: string[];
 };
 
-export const MEDIA_ITEMS = data.items as MediaItem[];
-export const MEDIA_SESSIONS = data.sessions as MediaSession[];
+/**
+ * Wasi's category rules (2026-12-21):
+ * - Fire-extinguisher cylinder photos = RSC Training
+ * - Dummy chest compression = CPR Training
+ * - Wood / bucket-brigade / slab / rope carrying practicals = CADRE Training
+ * - Group line-up, flag teams, females/males/instructors competing =
+ *   CERT Challenge (teams from different tehsils)
+ * Applied session-level by date (multi-module days keep their modules).
+ */
+const CERT_CHALLENGE_DATES = new Set(["2026-11-16", "2026-11-17"]);
+const CADRE_DATES = new Set(["2026-11-28", "2026-11-30", "2026-12-08", "2026-12-09"]);
+
+function recategorize(item: MediaItem): MediaItem {
+  const cats = new Set<string>();
+  for (const c of item.categories) {
+    if (c === "CPR") cats.add("CPR Training");
+    else if (c === "Fire Safety" || c === "RSC") cats.add("RSC Training");
+    else cats.add(c);
+  }
+  if (CERT_CHALLENGE_DATES.has(item.date)) {
+    cats.add("CERT Challenge");
+    cats.delete("Awareness");
+  }
+  if (CADRE_DATES.has(item.date)) cats.add("CADRE Training");
+  return { ...item, categories: [...cats] };
+}
+
+export const MEDIA_ITEMS = (data.items as MediaItem[]).map(recategorize);
+export const MEDIA_SESSIONS = (data.sessions as MediaSession[]).map((s) => ({
+  ...s,
+  categories: recategorize({
+    id: "", filename: "", date: s.date, dateStatus: s.dateStatus,
+    type: "photo", categories: s.categories,
+  }).categories,
+}));
 
 export const TOTAL_PHOTOS = MEDIA_ITEMS.filter((i) => i.type === "photo").length;
 export const TOTAL_VIDEOS = MEDIA_ITEMS.filter((i) => i.type === "video").length;
@@ -57,9 +90,24 @@ export function previewUrl(id: string): string {
 
 export const CATEGORIES: { name: string; cover: string; blurb: string }[] = [
   {
-    name: "CPR",
+    name: "CERT Challenge",
+    cover: "/media/featured-v3/2026-11-16-1.webp",
+    blurb: "Flag teams, line-ups and performance — teams from different tehsils competing.",
+  },
+  {
+    name: "CPR Training",
     cover: "/media/featured-v3/2026-12-11-4.webp",
-    blurb: "Manikin compressions and BLS practice, hands-on in every session.",
+    blurb: "Dummy chest compressions and BLS practice, hands-on in every session.",
+  },
+  {
+    name: "RSC Training",
+    cover: "/media/featured-v3/2026-11-28-1.webp",
+    blurb: "Fire-extinguisher cylinder handling and Rescue Scout practicals.",
+  },
+  {
+    name: "CADRE Training",
+    cover: "/media/featured-v3/2026-12-09-2.webp",
+    blurb: "Wood, bucket brigade, slab lift, rope work and stretcher carrying.",
   },
   {
     name: "First Aid",
@@ -67,29 +115,14 @@ export const CATEGORIES: { name: string; cover: string; blurb: string }[] = [
     blurb: "Bandaging, slings, choking response and casualty care.",
   },
   {
-    name: "Fire Safety",
-    cover: "/media/featured-v3/2026-11-28-1.webp",
-    blurb: "Extinguisher handling and fire-emergency practicals.",
-  },
-  {
-    name: "RSC",
-    cover: "/media/featured-v3/2026-11-16-1.webp",
-    blurb: "Rescue Scout trainees learning, drilling and graduating together.",
-  },
-  {
     name: "Practical Demonstrations",
-    cover: "/media/featured-v3/2026-12-09-2.webp",
-    blurb: "Slab lift, cribbing, rope work and improvised stretchers.",
+    cover: "/media/featured-v3/2026-12-08-5.webp",
+    blurb: "Live practical stations, assessments and instructor demonstrations.",
   },
   {
     name: "Emergency Preparedness",
-    cover: "/media/featured-v3/2026-12-08-5.webp",
-    blurb: "Light search-and-rescue and community readiness exercises.",
-  },
-  {
-    name: "Awareness",
-    cover: "/media/featured-v3/2026-11-16-2.webp",
-    blurb: "Formations, ceremonies and community awareness moments.",
+    cover: "/media/featured-v3/2026-12-10-2.webp",
+    blurb: "Community readiness, scenario exercises and response drills.",
   },
   {
     name: "Review Required",

@@ -21,21 +21,9 @@ import { jsonError, jsonOk, nowIso, toErrorResponse } from "@/lib/utils";
 
 export const runtime = "edge";
 
-// One-time import token (hash only; removed after initial import).
-const IMPORT_TOKEN_HASH = "8b1cd33181132b820fd08f8fe1a460dcaad0f3d18027ab772b478a1ac47ea9df";
-async function requireAdminOrImportToken(req: NextRequest): Promise<void> {
-  const token = req.headers.get("x-import-token");
-  if (token) {
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
-    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    if (hex === IMPORT_TOKEN_HASH) return;
-  }
-  await requireAuth(req);
-}
-
 export async function GET(req: NextRequest): Promise<Response> {
   try {
-    await requireAdminOrImportToken(req);
+    await requireAuth(req);
     await ensureCertificatesTable();
     const row = await queryOne<{ n: number }>("SELECT COUNT(*) AS n FROM certificates");
     return jsonOk({
@@ -49,15 +37,8 @@ export async function GET(req: NextRequest): Promise<Response> {
 
 export async function POST(req: NextRequest): Promise<Response> {
   try {
-    await requireAdminOrImportToken(req);
+    await requireAuth(req);
     await ensureCertificatesTable();
-    if (req.nextUrl.searchParams.get("cleanupDuplicates") === "1") {
-      const res = await run(
-        `DELETE FROM certificates WHERE rowid NOT IN
-           (SELECT MIN(rowid) FROM certificates GROUP BY name_norm, institute)`,
-      );
-      return jsonOk({ cleaned: res.changes });
-    }
     const form = await req.formData();
     const file = form.get("file");
     const name = String(form.get("name") ?? "").trim();

@@ -65,10 +65,6 @@ export function middleware(req: NextRequest): NextResponse {
   if (isPublicPath(pathname)) return NextResponse.next();
 
   if (hasSessionCookie(req)) return NextResponse.next();
-  // One-time certificate import token: route verifies its hash.
-  if (pathname === "/api/certificates/import" && req.headers.get("x-import-token")) {
-    return NextResponse.next();
-  }
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "Not signed in. Please log in." }, { status: 401 });
