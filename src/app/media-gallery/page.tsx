@@ -10,7 +10,7 @@ const SITE_URL = "https://wasi1122.pages.dev";
 export const metadata: Metadata = {
   title: "Training Media Gallery — Waseem Akram, Rescue 1122 Minchinabad",
   description:
-    "Complete public archive of Rescue 1122 community training in Minchinabad: 567 photos and 33 videos of CPR, First Aid, Fire Safety, Rescue Scout (RSC) and practical demonstrations, November–December 2026.",
+    "Complete public archive of Rescue 1122 community training in Minchinabad: 566 photos and 33 videos of CPR, First Aid, Fire Safety, Rescue Scout (RSC) and practical demonstrations, November–December 2026.",
   keywords: [
     "Rescue 1122 gallery",
     "CPR training photos",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Training Media Gallery — Rescue 1122 Minchinabad",
     description:
-      "567 photos and 33 videos: CPR, First Aid, Fire Safety, RSC and practical demonstrations, Nov–Dec 2026.",
+      "566 photos and 33 videos: CPR, First Aid, Fire Safety, RSC and practical demonstrations, Nov–Dec 2026.",
     url: `${SITE_URL}/media-gallery`,
     siteName: "Waseem Akram",
     images: [{ url: `${SITE_URL}/media/featured-v3/2026-12-11-4.webp` }],
@@ -49,12 +49,12 @@ export default async function MediaGalleryPage({
         <PageHeading
           eyebrow="Training Media Gallery"
           title="Real training, real people, real skills"
-          sub={`The complete public archive from November–December 2026: ${TOTAL_PHOTOS} photos and ${TOTAL_VIDEOS} videos across 15 training sessions in Minchinabad. ${FEATURED_COUNT} featured photos are professionally edited; every other item is colour-enhanced in your browser, and the originals stay untouched in Google Drive.`}
+          sub={`The complete public archive from November–December 2026: ${TOTAL_PHOTOS} photos and ${TOTAL_VIDEOS} videos across 14 training sessions in Minchinabad. ${FEATURED_COUNT} featured photos are professionally edited; every other item is colour-enhanced in your browser, and the originals stay untouched in Google Drive.`}
         />
         <div className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-3 text-sm">
           {[
             `${TOTAL_PHOTOS + TOTAL_VIDEOS} total items`,
-            "15 sessions",
+            "14 sessions",
             `${FEATURED_COUNT} edited featured photos`,
             "Dates labelled honestly",
           ].map((chip) => (
