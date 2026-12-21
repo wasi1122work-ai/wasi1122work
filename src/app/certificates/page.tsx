@@ -63,7 +63,7 @@ export default function CertificatesPage() {
               </p>
             </div>
             <p className="mt-6 text-[11px] uppercase tracking-[0.25em] text-[#ab8f88]">
-              Verified • Private • Institution Issued
+              Verified • Rescue 1122 Minchinabad
             </p>
           </div>
         </div>
