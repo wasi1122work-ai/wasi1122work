@@ -187,3 +187,11 @@ html {
   .portfolio-rise, .portfolio-marquee, .portfolio-ecg,
   .hero-kenburns, .photo-marquee { animation: none; }
 }
+
+/* Photo protection: view-only images/videos (certificate download unaffected) */
+img, video {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
