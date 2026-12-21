@@ -141,7 +141,9 @@ export async function searchCertificate(rawQuery: string): Promise<SearchResult>
   return {
     found: true,
     name: row.name,
-    institute: row.institute,
+    // Public display is always Rescue 1122 Minchinabad; the private
+    // institute name stays internal (Drive folders only), never shown.
+    institute: "Rescue 1122 Minchinabad",
     token: await makeDownloadToken(row.id),
   };
 }
