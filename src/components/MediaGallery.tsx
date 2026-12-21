@@ -165,7 +165,7 @@ export default function MediaGallery({
                 className="input"
                 aria-label="Filter by session date"
               >
-                <option value="">All dates (15 sessions)</option>
+                <option value="">All dates (14 sessions)</option>
                 {MEDIA_SESSIONS.map((s) => (
                   <option key={s.date} value={s.date}>
                     {formatDate(s.date)} — {s.photos + s.videos} items ({s.dateStatus})
