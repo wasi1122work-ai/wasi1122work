@@ -3,6 +3,7 @@ import { Cinzel, Inter } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 import SwRegister from "@/components/SwRegister";
+import PhotoProtection from "@/components/PhotoProtection";
 
 /* Citrine luxury style chosen by Wasi: Cinzel display headings + Inter body. */
 const cinzel = Cinzel({
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${cinzel.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-navy-950 font-sans text-slate-100 antialiased">
         <SwRegister />
+        <PhotoProtection />
         <AppShell>{children}</AppShell>
       </body>
     </html>
