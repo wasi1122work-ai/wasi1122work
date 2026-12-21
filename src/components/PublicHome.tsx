@@ -197,6 +197,7 @@ export default function PublicHome() {
               <a className="transition hover:text-white" href="/training-history">Training History</a>
               <a className="transition hover:text-white" href="#web">Web &amp; SEO</a>
               <a className="transition hover:text-white" href="/demo">Demo</a>
+              <a href="/certificates" className="rounded-full border border-[#d4af37]/70 bg-[#d4af37]/15 px-4 py-2 font-bold text-[#f5d67b] transition hover:bg-[#d4af37]/25 hover:text-white">Certificates</a>
               <a className="transition hover:text-white" href="#contact">Contact</a>
             </nav>
             <div className="flex items-center gap-2">
@@ -224,6 +225,7 @@ export default function PublicHome() {
               { href: "/training-history", label: "Training History" },
               { href: "#web", label: "Web & SEO" },
               { href: "/demo", label: "Demo" },
+              { href: "/certificates", label: "Certificates" },
               { href: "#contact", label: "Contact" },
             ].map((l) => (
               <a
@@ -267,6 +269,12 @@ export default function PublicHome() {
                 >
                   Book a Training
                   <Icon d={ICONS.arrow} className="h-4 w-4" />
+                </a>
+                <a
+                  href="/certificates"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#d4af37] bg-[#d4af37] px-6 py-3 text-base font-black text-[#2a1420] shadow-xl shadow-[#d4af37]/30 transition hover:bg-[#f5d67b]"
+                >
+                  Download Certificate
                 </a>
                 <a href="/media-gallery" className="btn-ghost bg-[#180c12]/50 text-base backdrop-blur">
                   See Training Gallery
