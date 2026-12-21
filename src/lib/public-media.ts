@@ -3,7 +3,7 @@ import data from "@/lib/media.json";
 /**
  * Public training-media data (Nov–Dec 2026).
  *
- * Source: 600 items (567 photos + 33 videos) from Wasi's Google Drive
+ * Source: 599 public items (566 photos + 33 videos) from Wasi's Google Drive
  * training archive. Categories are session-level, from sampled visual
  * analysis per filename-date cluster — a multi-module day tags all its
  * media with that day's modules. Program names (PLSP / CADRE / Road
@@ -13,7 +13,7 @@ import data from "@/lib/media.json";
  *
  * Date honesty: 11 Dec 2026 = Confirmed (attendance sheet);
  * 26/28/30 Nov = Schedule confirmed (CADRE timetable);
- * 4 Dec single photo = Review Required; every other filename date is
+ * every other filename date is
  * labelled "Probable date". No participant names, CNIC, mobile numbers
  * or GPS data are published — totals, dates, venues and categories only.
  */
@@ -65,8 +65,17 @@ function recategorize(item: MediaItem): MediaItem {
   return { ...item, categories: [...cats] };
 }
 
-export const MEDIA_ITEMS = (data.items as MediaItem[]).map(recategorize);
-export const MEDIA_SESSIONS = (data.sessions as MediaSession[]).map((s) => ({
+// Wasi (2026-12-21): the Review Required photo/category is removed from
+// the public gallery entirely. The Drive original is untouched.
+const isReviewRequired = (categories: string[], dateStatus: string) =>
+  categories.includes("Review Required") || dateStatus === "Review Required";
+
+export const MEDIA_ITEMS = (data.items as MediaItem[])
+  .filter((i) => !isReviewRequired(i.categories, i.dateStatus))
+  .map(recategorize);
+export const MEDIA_SESSIONS = (data.sessions as MediaSession[])
+  .filter((s) => !isReviewRequired(s.categories, s.dateStatus))
+  .map((s) => ({
   ...s,
   categories: recategorize({
     id: "", filename: "", date: s.date, dateStatus: s.dateStatus,
@@ -124,11 +133,6 @@ export const CATEGORIES: { name: string; cover: string; blurb: string }[] = [
     cover: "/media/featured-v3/2026-12-10-2.webp",
     blurb: "Community readiness, scenario exercises and response drills.",
   },
-  {
-    name: "Review Required",
-    cover: "/media/featured-v3/2026-12-04-1.webp",
-    blurb: "Items awaiting confirmation before a session label is assigned.",
-  },
 ];
 
 export function categoryCount(name: string): number {
@@ -179,9 +183,6 @@ export const SESSION_FACTS: Record<
       "Final Paper",
       "Course Review & Closing Ceremony",
     ],
-  },
-  "2026-12-04": {
-    note: "Single photo, no training activity identifiable — Review Required, no session label assigned.",
   },
   "2026-12-08": {
     note: "Light search-and-rescue style practicals visible; program label under review (not assigned from visuals alone).",
