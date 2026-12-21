@@ -61,6 +61,12 @@ export default function PublicChrome({
             </nav>
             <div className="flex items-center gap-2">
               <a
+                href="/certificates"
+                className="inline-flex min-h-10 items-center rounded-full border border-[#d4af37]/70 bg-[#d4af37] px-4 py-2 text-sm font-black text-[#2a1420] shadow-lg shadow-[#d4af37]/25 transition hover:bg-[#f5d67b]"
+              >
+                Certificates
+              </a>
+              <a
                 href="/login"
                 className="inline-flex min-h-10 items-center rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-[#f3e6e0] transition hover:border-[#ff512f]/60 hover:text-white"
               >
