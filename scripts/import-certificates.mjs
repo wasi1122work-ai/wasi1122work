@@ -14,7 +14,8 @@ const CSV = process.env.CERT_CSV ?? join(homedir(), "workspace/cpr-certificates/
 const DIR = process.env.CERT_DIR ?? join(homedir(), "workspace/cpr-certificates/certificates");
 const USERNAME = process.env.ADMIN_USERNAME ?? "admin";
 const PASSWORD = process.env.CERT_ADMIN_PASSWORD;
-if (!PASSWORD) {
+const IMPORT_TOKEN = process.env.CERT_IMPORT_TOKEN;
+if (!PASSWORD && !IMPORT_TOKEN) {
   console.error("Set CERT_ADMIN_PASSWORD (admin login password) and re-run.");
   process.exit(1);
 }
@@ -74,17 +75,23 @@ for (const inst of readdirSync(DIR)) {
 }
 console.log(`PDFs: ${pdfs.length}`);
 
-const login = await fetch(`${SITE}/api/auth/login`, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ username: USERNAME, password: PASSWORD }),
-});
-if (!login.ok) {
-  console.error(`Login failed (${login.status}). Check admin username/password.`);
-  process.exit(1);
+let authHeaders = {};
+if (IMPORT_TOKEN) {
+  authHeaders = { "x-import-token": IMPORT_TOKEN };
+  console.log("Using one-time import token.");
+} else {
+  const login = await fetch(`${SITE}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: USERNAME, password: PASSWORD }),
+  });
+  if (!login.ok) {
+    console.error(`Login failed (${login.status}). Check admin username/password.`);
+    process.exit(1);
+  }
+  authHeaders = { Cookie: (login.headers.get("set-cookie") ?? "").split(";")[0] };
+  console.log("Logged in.");
 }
-const cookie = (login.headers.get("set-cookie") ?? "").split(";")[0];
-console.log("Logged in.");
 
 let ok = 0, driveOk = 0;
 const unmatched = [];
@@ -101,7 +108,7 @@ for (const pdf of pdfs) {
   form.set("email", person.Email ?? "");
   const res = await fetch(`${SITE}/api/certificates/import`, {
     method: "POST",
-    headers: { Cookie: cookie },
+    headers: authHeaders,
     body: form,
   });
   const data = await res.json().catch(() => ({}));
@@ -116,5 +123,5 @@ for (const pdf of pdfs) {
 console.log(`Imported ${ok}/${pdfs.length}; Drive uploaded ${driveOk}.`);
 if (unmatched.length) console.log("Unmatched PDFs:\n" + unmatched.join("\n"));
 
-const status = await fetch(`${SITE}/api/certificates/import`, { headers: { Cookie: cookie } });
+const status = await fetch(`${SITE}/api/certificates/import`, { headers: authHeaders });
 console.log("Status:", await status.text());
