@@ -138,11 +138,12 @@ export class GoogleDriveProvider implements StorageProvider {
     const token = await refreshAccessToken(this.account.refreshToken);
     const headers = new Headers(init.headers);
     headers.set("Authorization", `Bearer ${token}`);
-    let res = await fetch(`${DRIVE_API}${path}`, { ...init, headers });
+    const url = path.startsWith("http") ? path : `${DRIVE_API}${path}`;
+    let res = await fetch(url, { ...init, headers });
     if (res.status === 401) {
       const fresh = await refreshAccessToken(this.account.refreshToken);
       headers.set("Authorization", `Bearer ${fresh}`);
-      res = await fetch(`${DRIVE_API}${path}`, { ...init, headers });
+      res = await fetch(url, { ...init, headers });
     }
     return res;
   }
@@ -172,7 +173,7 @@ export class GoogleDriveProvider implements StorageProvider {
       body.set(part, offset);
       offset += part.length;
     }
-    const res = await this.driveFetch("/files?uploadType=multipart&fields=id,size", {
+    const res = await this.driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,size", {
       method: "POST",
       headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
       body,
