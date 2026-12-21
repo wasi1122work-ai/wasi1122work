@@ -51,6 +51,13 @@ export async function POST(req: NextRequest): Promise<Response> {
   try {
     await requireAdminOrImportToken(req);
     await ensureCertificatesTable();
+    if (req.nextUrl.searchParams.get("cleanupDuplicates") === "1") {
+      const res = await run(
+        `DELETE FROM certificates WHERE rowid NOT IN
+           (SELECT MIN(rowid) FROM certificates GROUP BY name_norm, institute)`,
+      );
+      return jsonOk({ cleaned: res.changes });
+    }
     const form = await req.formData();
     const file = form.get("file");
     const name = String(form.get("name") ?? "").trim();

@@ -179,7 +179,7 @@ export class GoogleDriveProvider implements StorageProvider {
     });
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok || typeof data.id !== "string") {
-      throw new Error("Upload to Google Drive failed. Please try again.");
+      throw new Error(`Upload to Google Drive failed (${res.status}): ${JSON.stringify(data).slice(0, 300)}`);
     }
     return {
       accountId: this.account.id,
@@ -210,7 +210,7 @@ export class GoogleDriveProvider implements StorageProvider {
     });
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
     if (!res.ok || typeof data.id !== "string") {
-      throw new Error("Could not create the Drive folder.");
+      throw new Error(`Could not create the Drive folder (${res.status}): ${JSON.stringify(data).slice(0, 300)}`);
     }
     return data.id as string;
   }
