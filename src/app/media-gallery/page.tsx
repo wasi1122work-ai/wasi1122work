@@ -27,7 +27,7 @@ export const metadata: Metadata = {
       "567 photos and 33 videos: CPR, First Aid, Fire Safety, RSC and practical demonstrations, Nov–Dec 2026.",
     url: `${SITE_URL}/media-gallery`,
     siteName: "Waseem Akram",
-    images: [{ url: `${SITE_URL}/media/featured/2026-12-11-1.webp` }],
+    images: [{ url: `${SITE_URL}/media/featured-v3/2026-12-11-4.webp` }],
   },
   twitter: {
     card: "summary_large_image",

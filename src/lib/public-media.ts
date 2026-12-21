@@ -58,42 +58,42 @@ export function previewUrl(id: string): string {
 export const CATEGORIES: { name: string; cover: string; blurb: string }[] = [
   {
     name: "CPR",
-    cover: "/media/featured/2026-12-11-1.webp",
+    cover: "/media/featured-v3/2026-12-11-4.webp",
     blurb: "Manikin compressions and BLS practice, hands-on in every session.",
   },
   {
     name: "First Aid",
-    cover: "/media/featured/2026-11-23-2.webp",
+    cover: "/media/featured-v3/2026-11-23-2.webp",
     blurb: "Bandaging, slings, choking response and casualty care.",
   },
   {
     name: "Fire Safety",
-    cover: "/media/featured/2026-11-28-1.webp",
+    cover: "/media/featured-v3/2026-11-28-1.webp",
     blurb: "Extinguisher handling and fire-emergency practicals.",
   },
   {
     name: "RSC",
-    cover: "/media/featured/2026-11-16-1.webp",
+    cover: "/media/featured-v3/2026-11-16-1.webp",
     blurb: "Rescue Scout trainees learning, drilling and graduating together.",
   },
   {
     name: "Practical Demonstrations",
-    cover: "/media/featured/2026-12-09-2.webp",
+    cover: "/media/featured-v3/2026-12-09-2.webp",
     blurb: "Slab lift, cribbing, rope work and improvised stretchers.",
   },
   {
     name: "Emergency Preparedness",
-    cover: "/media/featured/2026-12-08-5.webp",
+    cover: "/media/featured-v3/2026-12-08-5.webp",
     blurb: "Light search-and-rescue and community readiness exercises.",
   },
   {
     name: "Awareness",
-    cover: "/media/featured/2026-11-16-2.webp",
+    cover: "/media/featured-v3/2026-11-16-2.webp",
     blurb: "Formations, ceremonies and community awareness moments.",
   },
   {
     name: "Review Required",
-    cover: "/media/featured/2026-12-04-1.webp",
+    cover: "/media/featured-v3/2026-12-04-1.webp",
     blurb: "Items awaiting confirmation before a session label is assigned.",
   },
 ];

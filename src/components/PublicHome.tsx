@@ -6,20 +6,20 @@ const WORKSPACE_URL = "https://wasi1122.pages.dev";
 
 /* Best edited featured photos — hero slideshow at the very top */
 const HERO_SLIDES: HeroSlide[] = [
-  { src: "/media/featured/2026-12-11-1.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
-  { src: "/media/featured/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
-  { src: "/media/featured/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
-  { src: "/media/featured/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
-  { src: "/media/featured/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
-  { src: "/media/featured/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
+  { src: "/media/featured-v3/2026-12-11-4.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
+  { src: "/media/featured-v3/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
+  { src: "/media/featured-v3/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
+  { src: "/media/featured-v3/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
+  { src: "/media/featured-v3/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
+  { src: "/media/featured-v3/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
 ];
 
 /* Photo strip running under the hero */
 const PHOTO_STRIP = [
-  "2026-12-02-1", "2026-11-28-2", "2026-12-03-1", "2026-11-16-2",
-  "2026-12-09-1", "2026-11-23-1", "2026-12-08-1", "2026-12-10-1",
-  "2026-11-25-1", "2026-12-07-1", "2026-11-30-1", "2026-12-11-2",
-].map((name) => `/media/featured/${name}.webp`);
+  "2026-12-02-3", "2026-11-28-5", "2026-12-03-2", "2026-11-16-2",
+  "2026-12-09-3", "2026-11-23-4", "2026-12-08-1", "2026-12-10-1",
+  "2026-11-25-1", "2026-12-07-1", "2026-11-30-2", "2026-12-11-5",
+].map((name) => `/media/featured-v3/${name}.webp`);
 
 /* ---------- small inline SVG icons (no external assets) ---------- */
 
@@ -399,14 +399,14 @@ export default function PublicHome() {
           />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {[
-              { src: "/media/featured/2026-12-11-1.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
-              { src: "/media/featured/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
-              { src: "/media/featured/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
-              { src: "/media/featured/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
-              { src: "/media/featured/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
-              { src: "/media/featured/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
-              { src: "/media/featured/2026-12-02-1.webp", label: "CPR & First Aid Session", href: "/media-gallery?date=2026-12-02" },
-              { src: "/media/featured/2026-11-16-2.webp", label: "Awareness", href: "/media-gallery?category=Awareness" },
+              { src: "/media/featured-v3/2026-12-11-4.webp", label: "CPR Practice", href: "/media-gallery?category=CPR" },
+              { src: "/media/featured-v3/2026-11-28-1.webp", label: "Fire Safety", href: "/media-gallery?category=Fire%20Safety" },
+              { src: "/media/featured-v3/2026-12-09-2.webp", label: "Practical Demonstrations", href: "/media-gallery?category=Practical%20Demonstrations" },
+              { src: "/media/featured-v3/2026-11-16-1.webp", label: "Rescue Scouts (RSC)", href: "/media-gallery?category=RSC" },
+              { src: "/media/featured-v3/2026-11-23-2.webp", label: "First Aid", href: "/media-gallery?category=First%20Aid" },
+              { src: "/media/featured-v3/2026-12-08-5.webp", label: "Emergency Preparedness", href: "/media-gallery?category=Emergency%20Preparedness" },
+              { src: "/media/featured-v3/2026-12-02-3.webp", label: "CPR & First Aid Session", href: "/media-gallery?date=2026-12-02" },
+              { src: "/media/featured-v3/2026-11-16-2.webp", label: "Awareness", href: "/media-gallery?category=Awareness" },
             ].map((photo) => (
               <a
                 key={photo.src}

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
       "Galleries, categories, attendance, schedules, timeline and dashboard — a working demo by Waseem Akram.",
     url: `${SITE_URL}/demo`,
     siteName: "Waseem Akram",
-    images: [{ url: `${SITE_URL}/media/featured/2026-12-09-2.webp` }],
+    images: [{ url: `${SITE_URL}/media/featured-v3/2026-12-09-2.webp` }],
   },
   twitter: {
     card: "summary_large_image",

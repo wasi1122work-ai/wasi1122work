@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       "15 media sessions plus documented CADRE/PLSP sessions, Nov–Dec 2026 — venues, topics and attendance totals where verified.",
     url: `${SITE_URL}/training-history`,
     siteName: "Waseem Akram",
-    images: [{ url: `${SITE_URL}/media/featured/2026-11-16-1.webp` }],
+    images: [{ url: `${SITE_URL}/media/featured-v3/2026-11-16-1.webp` }],
   },
   twitter: {
     card: "summary_large_image",
