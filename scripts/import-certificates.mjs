@@ -106,7 +106,7 @@ for (const pdf of pdfs) {
   form.set("cnic", person.CNIC);
   form.set("phone", person["Contact No"] ?? "");
   form.set("email", person.Email ?? "");
-  const res = await fetch(`${SITE}/api/certificates/import`, {
+  const res = await fetch(`${SITE}/api/certificates/import${process.env.DRIVE_ONLY === "1" ? "?driveOnly=1" : ""}`, {
     method: "POST",
     headers: authHeaders,
     body: form,

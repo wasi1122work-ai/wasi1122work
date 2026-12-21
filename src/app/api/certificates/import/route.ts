@@ -99,6 +99,18 @@ export async function POST(req: NextRequest): Promise<Response> {
       driveError = err instanceof Error ? err.message : "Drive upload failed.";
     }
 
+    if (req.nextUrl.searchParams.get("driveOnly") === "1") {
+      // Drive sync only (run on the domain where Drive secret is configured);
+      // never touches hashed identifiers created on the main domain.
+      if (driveFileId) {
+        await run(
+          "UPDATE certificates SET drive_file_id = ?, drive_link = ? WHERE name_norm = ? AND institute = ?",
+          [driveFileId, driveLink, normalizeName(name), institute],
+        );
+      }
+      return jsonOk({ imported: name, institute, drive: driveFileId ? "uploaded" : "skipped", driveError });
+    }
+
     await run(
       `INSERT INTO certificates
          (id, name, name_norm, institute, cnic_hash, phone_hash, email_hash,
