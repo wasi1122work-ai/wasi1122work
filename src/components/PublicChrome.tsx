@@ -140,8 +140,6 @@ export function StatusBadge({ status }: { status: string }) {
       ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
       : status === "Schedule confirmed"
         ? "border-sky-400/40 bg-sky-400/10 text-sky-300"
-        : status === "Review Required"
-          ? "border-amber-400/40 bg-amber-400/10 text-amber-300"
           : "border-white/15 bg-white/5 text-[#c9ada6]";
   return <span className={`badge border ${style}`}>{status}</span>;
 }
