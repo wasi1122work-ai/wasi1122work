@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Training History — Rescue 1122 Minchinabad",
     description:
-      "15 media sessions plus documented CADRE/PLSP sessions, Nov–Dec 2026 — venues, topics and attendance totals where verified.",
+      "14 media sessions plus documented CADRE/PLSP sessions, Nov–Dec 2026 — venues, topics and attendance totals where verified.",
     url: `${SITE_URL}/training-history`,
     siteName: "Waseem Akram",
     images: [{ url: `${SITE_URL}/media/featured-v3/2026-11-16-1.webp` }],
@@ -101,7 +101,7 @@ export default function TrainingHistoryPage() {
         <PageHeading
           eyebrow="Training History"
           title="Every session, honestly labelled"
-          sub={`November–December 2026 in Minchinabad: 15 sessions with ${TOTAL_PHOTOS} photos and ${TOTAL_VIDEOS} videos, plus documented sessions without media. A date is only called Confirmed when an attendance sheet proves it, and Schedule confirmed when the official timetable lists it — everything else is marked Probable date.`}
+          sub={`November–December 2026 in Minchinabad: 14 sessions with ${TOTAL_PHOTOS} photos and ${TOTAL_VIDEOS} videos, plus documented sessions without media. A date is only called Confirmed when an attendance sheet proves it, and Schedule confirmed when the official timetable lists it — everything else is marked Probable date.`}
         />
 
         <div className="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-4 text-center sm:grid-cols-4">
