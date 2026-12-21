@@ -152,7 +152,7 @@ export class GoogleDriveProvider implements StorageProvider {
   }
 
   async upload(input: UploadInput): Promise<UploadResult> {
-    const parents = this.rootFolderId();
+    const parents = input.parentFolderId ?? this.rootFolderId();
     const metadata: Record<string, unknown> = {
       name: input.filename,
       mimeType: input.mimeType,
@@ -186,6 +186,41 @@ export class GoogleDriveProvider implements StorageProvider {
       providerFileId: data.id as string,
       sizeBytes: typeof data.size === "string" ? Number(data.size) : input.bytes.length,
     };
+  }
+
+  /** Find (app-created) or create a folder by name under an optional parent. */
+  async ensureFolder(name: string, parentId?: string): Promise<string> {
+    const safe = name.replace(/'/g, "\\'");
+    const q = parentId
+      ? `name = '${safe}' and '${parentId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`
+      : `name = '${safe}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+    const params = new URLSearchParams({ q, fields: "files(id,name)", pageSize: "10" });
+    const listRes = await this.driveFetch(`/files?${params.toString()}`);
+    const list = (await listRes.json().catch(() => ({}))) as { files?: { id: string }[] };
+    if (listRes.ok && list.files && list.files.length > 0) return list.files[0].id;
+    const body: Record<string, unknown> = {
+      name,
+      mimeType: "application/vnd.google-apps.folder",
+    };
+    if (parentId) body.parents = [parentId];
+    const res = await this.driveFetch("/files?fields=id", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok || typeof data.id !== "string") {
+      throw new Error("Could not create the Drive folder.");
+    }
+    return data.id as string;
+  }
+
+  async getWebViewLink(fileId: string): Promise<string | null> {
+    const res = await this.driveFetch(
+      `/files/${encodeURIComponent(fileId)}?fields=webViewLink`,
+    );
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    return res.ok && typeof data.webViewLink === "string" ? data.webViewLink : null;
   }
 
   async download(providerFileId: string): Promise<{ bytes: Uint8Array; mimeType: string; filename: string }> {

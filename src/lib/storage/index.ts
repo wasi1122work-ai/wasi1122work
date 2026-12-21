@@ -23,6 +23,8 @@ export interface UploadInput {
   mimeType: string;
   bytes: Uint8Array;
   folder: string;
+  /** Explicit Drive parent folder id (overrides the workspace root). */
+  parentFolderId?: string;
 }
 
 export interface UploadResult {

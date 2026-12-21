@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/media-gallery", label: "Gallery" },
   { href: "/training-history", label: "Training History" },
   { href: "/demo", label: "Demo" },
+  { href: "/certificates", label: "Certificates" },
   { href: "/#contact", label: "Contact" },
 ];
 
